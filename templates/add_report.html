@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Report - FixTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h1>FIXTRACK</h1>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/add_report">Add Report</a>
+    <a href="/reports">Report History</a>
+    {% if session.role == 'admin' %}
+        <a href="/users">Users</a>
+    {% endif %}
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="main-content">
+    <h2>Add Report</h2>
+
+    <form method="POST">
+        <label>Appliance</label>
+        <select name="appliance_id" required>
+            <option value="">-- Select Appliance --</option>
+            {% for a in appliances %}
+                <option value="{{ a.id }}">{{ a.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Strand</label>
+        <input type="text" name="strand">
+
+        <label>Section</label>
+        <input type="text" name="section">
+
+        <label>Building</label>
+        <input type="text" name="building">
+
+        <label>Room Number</label>
+        <input type="text" name="room_number">
+
+        <label>Seat Number (for Chairs only)</label>
+        <input type="text" name="seat_number">
+
+        <label>Issue</label>
+        <textarea name="issue" required></textarea>
+
+        <button type="submit">Submit Report</button>
+    </form>
+</div>
+
+</body>
+</html>

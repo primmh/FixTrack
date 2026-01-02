@@ -1,0 +1,20 @@
+CREATE TABLE users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT UNIQUE,
+  password TEXT,
+  role TEXT
+);
+
+CREATE TABLE appliances (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT,
+  location TEXT
+);
+
+CREATE TABLE reports (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  appliance_id INTEGER,
+  issue TEXT,
+  status TEXT DEFAULT 'Pending',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);

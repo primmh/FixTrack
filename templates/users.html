@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Users - FixTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="sidebar">
+    <h1>FIXTRACK</h1>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/add_appliance">Add Appliance</a>
+    <a href="/add_report">Add Report</a>
+    <a href="/reports">Report History</a>
+    <a href="/users">Users</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="main-content">
+    <h2>Users</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Role</th>
+        </tr>
+        {% for u in users %}
+        <tr>
+            <td>{{ u[0] }}</td>
+            <td>{{ u[1] }}</td>
+            <td>{{ u[2] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>

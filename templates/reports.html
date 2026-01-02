@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report History - FixTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #2575fc; color: white; }
+        select { padding: 5px; border-radius: 4px; border: 1px solid #ccc; }
+        button { padding: 5px 10px; border-radius: 4px; background-color: #2575fc; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #1a5ed9; }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h1>FIXTRACK</h1>
+    <a href="/dashboard">Dashboard</a>
+    {% if session.get("role") == "admin" %}
+        <a href="/add_appliance">Add Appliance</a>
+        <a href="/users">Users</a>
+    {% endif %}
+    <a href="/add_report">Add Report</a>
+    <a href="/reports">Report History</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="main-content">
+    <h2>Report History</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Appliance</th>
+            <th>Strand</th>
+            <th>Section</th>
+            <th>Building</th>
+            <th>Room Number</th>
+            <th>Seat Number</th>
+            <th>Issue</th>
+            <th>Status</th>
+            <th>Created At</th>
+            {% if session.get("role") == "admin" %}
+            <th>User</th>
+            <th>Update</th>
+            {% endif %}
+        </tr>
+        {% for r in reports %}
+        <tr>
+            <td>{{ r[0] }}</td>
+            <td>{{ r[1] }}</td>
+            <td>{{ r[2] or '' }}</td>
+            <td>{{ r[3] or '' }}</td>
+            <td>{{ r[4] or '' }}</td>
+            <td>{{ r[5] or '' }}</td>
+            <td>{{ r[6] or '' }}</td>
+            <td>{{ r[7] }}</td>
+            <td>
+                {% if session.get("role") == "admin" %}
+                <form method="POST" action="/update_report/{{ r[0] }}">
+                    <select name="status">
+                        <option value="Pending" {% if r[8]=='Pending' %}selected{% endif %}>Pending</option>
+                        <option value="In Progress" {% if r[8]=='In Progress' %}selected{% endif %}>In Progress</option>
+                        <option value="Completed" {% if r[8]=='Completed' %}selected{% endif %}>Completed</option>
+                    </select>
+            </td>
+            <td>{{ r[9] }}</td>
+            <td>{{ r[10] }}</td>
+            <td>
+                    <button type="submit">Update</button>
+                </form>
+                {% else %}
+                {{ r[8] }}
+                </td>
+                <td>{{ r[9] }}</td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>

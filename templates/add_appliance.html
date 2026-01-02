@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Report - FixTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        form { display: flex; flex-direction: column; gap: 15px; max-width: 500px; }
+        label { font-weight: bold; }
+        input, select, textarea, button { padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; }
+        button { background-color: #2575fc; color: white; cursor: pointer; border: none; }
+        button:hover { background-color: #1a5ed9; }
+        #seat_number_container { display: none; } /* hide by default */
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h1>FIXTRACK</h1>
+    <a href="/dashboard">Dashboard</a>
+    {% if session.get('role') == 'admin' %}
+        <a href="/add_appliance">Add Appliance</a>
+        <a href="/users">Users</a>
+    {% endif %}
+    <a href="/add_report">Add Report</a>
+    <a href="/reports">Report History</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="main-content">
+    <h2>Add Report</h2>
+    <form method="POST">
+        <!-- Appliance Dropdown -->
+        <label>Appliance</label>
+        <select name="appliance_id" id="appliance_select" required>
+            <option value="">Select Appliance</option>
+            {% set appliance_types = ['Air-Condition','TV','Wall','Chair','Window','Outlet','Floor'] %}
+            {% for type_name in appliance_types %}
+                {% set found = None %}
+                {% for appliance in appliances %}
+                    {% if appliance[1].lower() == type_name.lower() %}
+                        {% set found = appliance[0] %}
+                        {% break %}
+                    {% endif %}
+                {% endfor %}
+                {% if found %}
+                    <option value="{{ found }}">{{ type_name }}</option>
+                {% else %}
+                    <!-- show as disabled if it doesn't exist in DB yet -->
+                    <option value="" disabled>{{ type_name }} (not added)</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+
+        <!-- Strand -->
+        <label>Strand</label>
+        <input type="text" name="strand" placeholder="Enter Strand" required>
+
+        <!-- Section -->
+        <label>Section</label>
+        <input type="text" name="section" placeholder="Enter Section" required>
+
+        <!-- Building -->
+        <label>Building</label>
+        <select name="building" required>
+            <option value="">Select Building</option>
+            <option value="Main Building">Main Building</option>
+            <option value="Annex 1">Annex 1</option>
+            <option value="Annex 2">Annex 2</option>
+        </select>
+
+        <!-- Room Number -->
+        <label>Room Number</label>
+        <input type="text" name="room_number" placeholder="Enter Room Number" required>
+
+        <!-- Seat Number (only for Chair) -->
+        <div id="seat_number_container">
+            <label>Seat Number</label>
+            <input type="text" name="seat_number" placeholder="Enter Seat Number">
+        </div>
+
+        <!-- Issue -->
+        <label>Issue</label>
+        <textarea name="issue" placeholder="Describe the issue" required></textarea>
+
+        <button type="submit">Submit Report</button>
+    </form>
+</div>
+
+<script>
+    const applianceSelect = document.getElementById('appliance_select');
+    const seatContainer = document.getElementById('seat_number_container');
+
+    applianceSelect.addEventListener('change', function() {
+        const selectedText = applianceSelect.options[applianceSelect.selectedIndex].text.toLowerCase();
+        seatContainer.style.display = selectedText === 'chair' ? 'block' : 'none';
+    });
+</script>
+</body>
+</html>

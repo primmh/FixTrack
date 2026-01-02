@@ -1,0 +1,195 @@
+/* --- General Body --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    height: 100vh; /* full viewport height */
+    display: flex;
+    background-color: #e9f5ef; /* soft green background */
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 220px;
+    background-color: #1f4d3d; /* dark green */
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 20px;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.sidebar h1 {
+    font-size: 26px;
+    margin-bottom: 40px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #e9f5ef;
+    padding: 12px 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-weight: 500;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.sidebar a:hover {
+    background-color: #2e6b50;
+    transform: translateX(3px);
+}
+
+/* --- Main Content --- */
+.main-content {
+    flex: 1; /* fill remaining width */
+    padding: 30px 40px;
+    overflow-y: auto; /* scroll if content overflows */
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.main-content h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 28px;
+    color: #1f4d3d;
+}
+
+/* --- Appliances grid --- */
+.appliance-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+/* --- Appliance Card --- */
+.appliance-card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: center;
+}
+
+.appliance-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.appliance-card h3 {
+    margin: 0 0 12px 0;
+    color: #1f4d3d;
+    font-size: 20px;
+}
+
+.appliance-card p {
+    margin: 4px 0;
+    color: #3b6b53;
+}
+
+/* --- Forms --- */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input, select, textarea {
+    margin-bottom: 18px;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #b5d6b2;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 14px;
+    font-size: 16px;
+    background-color: #1f4d3d;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #2e6b50;
+    transform: translateY(-2px);
+}
+
+/* --- Tables --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #b5d6b2;
+}
+
+th {
+    background-color: #1f4d3d;
+    color: #ffffff;
+}
+
+/* --- Status Summary Boxes --- */
+.status-summary {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.status-box {
+    flex: 1;
+    padding: 20px;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.status-box.pending { background-color: #10b981; }
+.status-box.in-progress { background-color: #f59e0b; }
+.status-box.completed { background-color: #3b82f6; }
+
+.status-box h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+}
+
+.status-box p {
+    font-size: 24px;
+    margin: 0;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    body { flex-direction: column; }
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .sidebar a {
+        flex: 1 1 40%;
+        margin: 5px;
+        text-align: center;
+    }
+    .appliance-list {
+        grid-template-columns: 1fr;
+    }
+}
